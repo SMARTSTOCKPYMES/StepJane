@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog beauty or skincare product with price, benefits, stock, and image.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "benefits": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "usageGuide": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "price", "stock", "benefits", "isPublic", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public loyalty profile for a customer (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "loyaltyPoints": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 24 },
+        "cardNumber": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "loyaltyPoints", "referralCode", "cardNumber", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII profile (cedula, phone, email, address, birthday).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "cedula": { "type": "string", "pattern": "^[0-9]{10}$", "maxLength": 10 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "birthday": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "cedula", "phone", "email", "updatedAt"]
+    },
+    "CoordinatorSettings": {
+      "title": "CoordinatorSettings",
+      "description": "Maximum 2 coordinator emails authorized to manage Step Jane.",
+      "type": "object",
+      "properties": {
+        "emails": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emails", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with combos, invoice data, IVA 15%, and live delivery coordinates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerCedula": { "type": "string", "pattern": "^[0-9]{10}$", "maxLength": 10 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "paymentMethod": { "type": "string", "enum": ["transferencia"] },
+        "status": { "type": "string", "enum": ["pendiente_pago", "pago_verificado", "en_preparacion", "en_camino", "entregado", "cancelado"] },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "iva15": { "type": "number" },
+        "total": { "type": "number" },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderCode", "ownerId", "customerName", "customerCedula", "customerPhone", "paymentMethod", "status", "subtotal", "shippingCost", "iva15", "total", "createdAt", "updatedAt"]
+    },
+    "OrderReview": {
+      "title": "OrderReview",
+      "description": "Delivery and product rating submitted by the order owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 500 },
+        "tipAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "ownerId", "rating", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Support or driver delivery chat message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["customer", "driver", "coordinator"] },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "senderRole", "senderName", "text", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Order status or promotional push notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog products editable only by the 2 authorized coordinators."
+    },
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public non-PII loyalty card metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Strict PII profile isolated to owner and coordinators."
+    },
+    "/settings/coordinators": {
+      "schema": { "$ref": "#/entities/CoordinatorSettings" },
+      "description": "Singleton coordinator email allowlist capped at 2 emails."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders, invoices, and real-time GPS tracking."
+    },
+    "/orders/{orderId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/OrderReview" },
+      "description": "Customer delivery and product ratings."
+    },
+    "/orders/{orderId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Integrated driver and support messages bound to parent order."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User push notification alerts."
+    }
+  }
+}

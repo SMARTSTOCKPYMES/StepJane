@@ -1,0 +1,6 @@
+{
+  "name": "Step Jane",
+  "description": "Tienda boutique de belleza y cuidado facial Step Jane con combos personalizados, facturación con IVA 15%, seguimiento GPS en tiempo real y club de beneficios.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
